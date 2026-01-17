@@ -6,6 +6,8 @@
 #include <fstream>//文本文件的的访问
 using namespace std;
 
+#include "struct.h"//包含自定义的头文件
+
 //结构,就是一个类型，自己定义
 //结构的声明
 struct book
@@ -177,18 +179,6 @@ result = lifang(3.0);	//值传递
 
 //递归，函数自己调用自己，重点不会
 	
-
-//异常
-//异常2
-try
-{
-	//可能引发异常的代码
-}
-catch (exception& e)
-{
-	//处理异常的代码
-
-
 
 
 
