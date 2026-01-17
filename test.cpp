@@ -3,6 +3,7 @@
 #include <cmath>
 #include <vector>
 #include <array>
+#include <fstream>//文本文件的的访问
 using namespace std;
 
 //结构,就是一个类型，自己定义
@@ -13,6 +14,35 @@ struct book
 	string author;
 	float value;
 };
+
+
+/*无返回值函数 
+void 函数名（int）
+{
+	//函数体
+	return;//可选
+}
+*/
+void sum(int n)
+{
+	for(int i=0;i<10;i++)
+	{
+		cout << i<< endl;
+	}
+}
+/*
+
+int 函数名（int）
+{
+	//函数体
+	return 整型值；
+}
+*/
+double lifang(double x)
+{
+
+	return x*x*x;//返回值
+}
 
 int main() {
 
@@ -48,6 +78,9 @@ int main() {
 
 	cin.get();//用来读掉回车键防止输入空格后，防止下面的cin.getline以为读到了一个空字符串
 		//如果要输入一个字符串，里面会出现空格必须调用get line get函数，因为>>的方式会以空格结束
+		cin.fail()==false;//检测输入是否正确
+//ctrl + z  结束输入,表示EOF,结束输入;
+
 
 	int strcmp(const*s1,const*s2);
 
@@ -86,6 +119,7 @@ int main() {
 
 	vector <int>a1(4);//动态
 	array <double, 4>a2;//规模是常量
+    int a[3][4];//二维数组
 
 
 	//for循环
@@ -94,6 +128,55 @@ int main() {
 	y = ++x;//表示前缀，先运算x再给y赋值；
 	y = x--;//表示后缀，先给y赋值再运算x；
 
+do{
+	//循环体
+} 
+while ();//先执行一次循环体，再判断条件是否成立
+
+//与运算&&，或运算||，非运算!
+
+//三目运算a?b:c;//如果a为真，执行b，否则执行c
+
+//switch，break语句;
+int choice;
+switch(choice)
+{
+	case 1:
+		break;
+	case 2:
+		break;
+	default:
+		break;
+		//continue语句，跳过本次循环，进入下一次循环
+}
+
+
+ofstream fout;//定义输出文件流
+fout.open("test.txt");//打开文件
+fout << x << " " << y << endl;//向文件中写入数据
+fout.close();
+
+ofstream fin;//定义输入文件流
+fin.open("test.txt");//打开文件
+//检查文件是否成功打开
+if (!fout.is_open())
+{
+	cout << "文件不存在" << endl;
+	return 1;
+}
+fin >> x;//从文件中读取数据
+fin.close();
+
+
+
+//调用无返回值函数
+sum(10);
+//调用有返回值函数	
+double result;
+result = lifang(3.0);	//值传递
+
+//递归，函数自己调用自己，重点不会
+	
 
 
 
