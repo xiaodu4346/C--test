@@ -1,20 +1,18 @@
 #include <iostream>
-#include <string>
 using namespace std;
+#include <string>
 
-int main() {
-   string qizi[]={"elephant","tiger","cat","mouse"};
-   string niuniu;
-   cin >> niuniu;
-   cout <<"牛牛的棋子是："<<niuniu<<endl;
-   string niumei;
-   cin >> niumei;
-   cout <<"牛妹的棋子是："<<niumei<<endl;
-   if(niuniu==qizi[0]&&niumei==qizi[1])
-   {
-    cout<<"win"<<endl;
+int main(){
+    string n;
+    for(int i=1;i<500;++i)
+{
+    n += to_string(i);
 
-   }
-   
+}
+int a;
+cin >> a;
+cout <<n[a-1]<<endl;
+
+   return 0;
 
 }
