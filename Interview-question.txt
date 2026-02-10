@@ -1,0 +1,2 @@
+#define和const有什么区别?
+c语言的关键字static和c++的关键字static有什么区别?
