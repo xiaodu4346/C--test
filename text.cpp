@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <map>
 using namespace std;
 struct book
 {
@@ -7,27 +8,28 @@ struct book
    string author;
    string publicationdate;
 };
+
 class teacher
 {
 public:
     string t_name;
     int    t_id;
     char   t_permission;
-    string t_titleid;
-    string t_borrowingtime;
- void setteacher(string name1,int id1,char permission1,string titleid1,string borrowingtime1){
+    map<string, string> borrowedbooks;
+ void setteacher(string name1,int id1,char permission1,string titleid1,string borrowingtime1)
+ {
     t_name = name1;
     t_id = id1;
     t_permission = permission1;
-    t_titleid = titleid1;
-    t_borrowingtime = borrowingtime1;
  }
-void show(){
+ 
+
+void show()
+{
     cout << "姓名：" << t_name << endl;
     cout << "ID：" << t_id << endl;
     cout << "权限：" << t_permission << endl;
-    cout << "书籍名称：" << t_titleid << endl;
-    cout << "借阅时间：" << t_borrowingtime << endl;
+        
     }
     
 
@@ -45,7 +47,8 @@ int main(){
     cout <<" * * * * * * * * * * * * * * * *"<<endl;
     cout <<" * * * * * * * * * * * * * * * *"<<endl;
 
-    book a1 ={
+    book a1 =
+    {
         "C++ Primer Plus",
         "Stephen Prata",
         "2013"
@@ -73,18 +76,19 @@ int main(){
         b1.show();
         break;
    }
-       
+       case 4:{
+        cout << "退出系统" << endl;//1. 补充 `case 4` 分支（退出系统），输入4时打印“退出系统”并结束程序；
+        break;
     }
- 
-   
+        default:{
+        cout << "输入错误，请选择1-4" << endl;//2. 给 `switch` 添加 `default` 分支，输入非1-4的数字时提示“输入错误，请选择1-4”；
+        break;
+        }
       return 0;
+    }{}
 
 }
-/*基于你现有的图书馆管理系统基础代码，我为你设计了**分阶段、由浅入深**的练习任务，既贴合你的现有代码结构，又能逐步提升你的C++核心能力（类、继承、数据结构、逻辑封装等），每个任务都有明确的目标和验收标准，新手易上手。
-
-/### 整体练习思路
-从「修复现有问题」→「扩展基础功能」→「优化代码结构」→「进阶特性」，每一步都基于你当前的代码，不盲目加复杂度。
-
+/*
 ---
 
 ## 第一阶段：修复现有代码问题（基础必做）
@@ -92,7 +96,7 @@ int main(){
 #### 目标
 修复现有代码中能运行但逻辑残缺、语法不规范的问题，保证系统能正常响应菜单选择。
 #### 具体要求
-1. 补充 `case 4` 分支（退出系统），输入4时打印“退出系统”并结束程序；
+
 2. 给 `switch` 添加 `default` 分支，输入非1-4的数字时提示“输入错误，请选择1-4”；
 3. 优化“导入人员信息”逻辑：现有代码是硬编码“张三”，改为**让用户手动输入**教师姓名、ID、权限、借阅书籍、借阅时间（用`cin`接收输入，传给`setteacher`）；
 4. 修复交互体验：每个功能执行完后，暂停程序（比如`cin.get()`），让用户看完结果再退出，而非直接结束。
@@ -210,5 +214,4 @@ int main(){
 - 比如完成任务2后，测试“添加3本书→查询→看到3本”“添加2个教师→删除1个→查询只剩1个”；
 - 完成任务5后，测试“添加1个教师+1个学生→查询所有成员→能看到教师权限和学生年级”。
 
-通过这些任务，你不仅能完善图书馆系统，还能掌握C++的核心知识点：数组操作、类与继承、函数封装、STL容器、业务逻辑设计，是非常贴合新手的实战练习～
-*/
+通过这些任务，你不仅能完善图书馆系统，还能掌握C++的核心知识点：数组操作、类与继承、函数封装、STL容器、业务逻辑设计，是非常贴合新手的实战练习～*/
