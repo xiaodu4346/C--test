@@ -1,12 +1,14 @@
 #include <iostream>
 #include <string>
 #include <map>
+#include <cstdlib>
+#include <limits>
 using namespace std;
 struct book
 {
-   string titleid;
-   string author;
-   string publicationdate;
+    string titleid;
+    string author;
+    string publicationdate;
 };
 
 class teacher
@@ -16,77 +18,106 @@ public:
     int    t_id;
     char   t_permission;
     map<string, string> borrowedbooks;
- void setteacher(string name1,int id1,char permission1,string titleid1,string borrowingtime1)
- {
-    t_name = name1;
-    t_id = id1;
-    t_permission = permission1;
- }
- 
-
-void show()
-{
-    cout << "姓名：" << t_name << endl;
-    cout << "ID：" << t_id << endl;
-    cout << "权限：" << t_permission << endl;
-        
+    void setteacher(string name1, int id1, char permission1)
+    {
+        t_name = name1;
+        t_id = id1;
+        t_permission = permission1;
     }
-    
+
+
+    void show()
+    {
+        std::cout << "姓名：" << t_name << endl;
+        std::cout << "ID：" << t_id << endl;
+        std::cout << "权限：" << t_permission << endl;
+
+    }
+
 
 };
 
-int main(){
+int main() {
 
-    cout <<" * * * * * * * * * * * * * * * *"<<endl;
-    cout <<" * * 欢迎进入图书馆管理系统！* * "<<endl;
-    cout <<" * * * * * * * * * * * * * * * *"<<endl;
-    cout <<" * * 查询书籍请按1       * * * *"<<endl;
-    cout <<" * * 导入人员信息请按2   * * * *"<<endl;
-    cout <<" * * 查询借阅情况请按3  * * * *"<<endl;
-    cout <<" * * 退出系统请按4       * * * *"<<endl;
-    cout <<" * * * * * * * * * * * * * * * *"<<endl;
-    cout <<" * * * * * * * * * * * * * * * *"<<endl;
-
-    book a1 =
-    {
-        "C++ Primer Plus",
-        "Stephen Prata",
-        "2013"
-    };
-   
-    cout << "请输入您的选择："<< endl;
-    int n;
-    cin >> n;
     teacher b1;
-    switch (n)
-    {
-        case 1:{
-        cout<< "书籍名称：" << a1.titleid<< endl;
-        cout<< "作者：" << a1.author << endl;
-        cout<< "出版时间：" << a1.publicationdate << endl;
-        break;
-    }
-        case 2:{
-        cout << "请输入"<<endl;
-        b1.setteacher("张三",123456,'A',"C++ Primer Plus","2026");
-        break;
-    }
-        case 3:{
-       
-        b1.show();
-        break;
-   }
-       case 4:{
-        cout << "退出系统" << endl;//1. 补充 `case 4` 分支（退出系统），输入4时打印“退出系统”并结束程序；
-        break;
-    }
-        default:{
-        cout << "输入错误，请选择1-4" << endl;//2. 给 `switch` 添加 `default` 分支，输入非1-4的数字时提示“输入错误，请选择1-4”；
-        break;
-        }
-      return 0;
-    }{}
+    while (true) {
+        std::cout << " * * * * * * * * * * * * * * * *" << endl;
+        std::cout << " * * 欢迎进入图书馆管理系统！* * " << endl;
+        std::cout << " * * * * * * * * * * * * * * * *" << endl;
+        std::cout << " * * 查询书籍请按1       * * * *" << endl;
+        std::cout << " * * 导入人员信息请按2   * * * *" << endl;
+        std::cout << " * * 查询借阅情况请按3  * * * *" << endl;
+        std::cout << " * * 退出系统请按4       * * * *" << endl;
+        std::cout << " * * * * * * * * * * * * * * * *" << endl;
+        std::cout << " * * * * * * * * * * * * * * * *" << endl;
 
+        book a1 =
+        {
+            "C++ Primer Plus",
+            "Stephen Prata",
+            "2013"
+        };
+        std::cout << "请输入您的选择：" << endl;
+        int n;
+    
+        // 修复1：检测非数字输入，重置std::cin状态
+        if (!(std::cin >> n)) {
+            std::cin.clear(); // 重置std::cin错误状态
+            // 清空缓冲区所有错误字符（比如w、换行）
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            n = 0; // 让switch走default，和原有逻辑一致
+        }
+
+
+        switch (n)
+        {
+        case 1: {
+            std::cout << "书籍名称：" << a1.titleid << endl;
+            std::cout << "作者：" << a1.author << endl;
+            std::cout << "出版时间：" << a1.publicationdate << endl;
+            break;
+        }
+        case 2: {
+            std::cout << "请输入名字" << endl;
+            string name;
+            std::cin >> name;
+            std::cout << "请输入ID" << endl;
+            int id;
+            std::cin >> id;
+            std::cout << "请输入权限" << endl;
+            char permission;
+            std::cin >> permission;
+            if (std::cin.fail() || std::cin.peek() != '\n') {
+                std::cin.clear(); // Clear the error flag
+                std::cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Discard invalid input
+                std::cout << "输入无效，请输入一个字符：" << std::endl;
+                std::cin >> permission;
+            }
+            b1.setteacher(name, id, permission);
+            break;
+        }
+        case 3: {
+
+            b1.show();
+            break;
+        }
+        case 4: {
+            std::cout << "退出系统" << endl;//1. 补充 `case 4` 分支（退出系统），输入4时打印“退出系统”并结束程序；
+            return 0;
+        }
+        default: {
+            std::cout << "输入错误，请选择1-4" << endl;//2. 给 `switch` 添加 `default` 分支，输入非1-4的数字时提示“输入错误，请选择1-4”；
+            break;
+        }
+
+        }
+        std::cout << "按回车继续";
+        std::cin >> n;
+        system("cls");
+
+    }
+
+    return 0;
 }
 /*
 ---
@@ -98,8 +129,8 @@ int main(){
 #### 具体要求
 
 2. 给 `switch` 添加 `default` 分支，输入非1-4的数字时提示“输入错误，请选择1-4”；
-3. 优化“导入人员信息”逻辑：现有代码是硬编码“张三”，改为**让用户手动输入**教师姓名、ID、权限、借阅书籍、借阅时间（用`cin`接收输入，传给`setteacher`）；
-4. 修复交互体验：每个功能执行完后，暂停程序（比如`cin.get()`），让用户看完结果再退出，而非直接结束。
+3. 优化“导入人员信息”逻辑：现有代码是硬编码“张三”，改为**让用户手动输入**教师姓名、ID、权限、借阅书籍、借阅时间（用`std::cin`接收输入，传给`setteacher`）；
+4. 修复交互体验：每个功能执行完后，暂停程序（比如`std::cin.get()`），让用户看完结果再退出，而非直接结束。
 
 #### 验收标准
 - 输入1：正常显示书籍信息；
