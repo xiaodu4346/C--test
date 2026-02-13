@@ -4,14 +4,14 @@
 #include <cstdlib>
 #include <limits>
 using namespace std;
-struct book
+struct Book //结构体/类名首字母大写
 {
     string titleid;
     string author;
     string publicationdate;
 };
 
-class teacher
+class Teacher //结构体/类名首字母大写
 {
 public:
     string t_name;
@@ -28,36 +28,50 @@ public:
 
     void show()
     {
-        std::cout << "姓名：" << t_name << endl;
-        std::cout << "ID：" << t_id << endl;
-        std::cout << "权限：" << t_permission << endl;
+        cout << "姓名：" << t_name << endl;
+        cout << "ID：" << t_id << endl;
+        cout << "权限：" << t_permission << endl;
 
     }
 
-
+    void clearTeacher()
+    {
+        t_name = "";          
+        t_id = 0;             
+        t_permission = 'N';   
+       
+        cout << "当前教师信息已清空！" << endl;
+    }
 };
 
+
+
+
+
 int main() {
+    //1. 把单个`book a1`改为`book books[10]`（最多存10本书），新增`int bookCount = 1`记录已存书籍数（初始化1本示例书）；
+    Book books[10];
+   
+    int bookCount = 0; 
 
-    teacher b1;
+    Teacher teachers[10];
+
+    int teacherCount = 0;
     while (true) {
-        std::cout << " * * * * * * * * * * * * * * * *" << endl;
-        std::cout << " * * 欢迎进入图书馆管理系统！* * " << endl;
-        std::cout << " * * * * * * * * * * * * * * * *" << endl;
-        std::cout << " * * 查询书籍请按1       * * * *" << endl;
-        std::cout << " * * 导入人员信息请按2   * * * *" << endl;
-        std::cout << " * * 查询借阅情况请按3  * * * *" << endl;
-        std::cout << " * * 退出系统请按4       * * * *" << endl;
-        std::cout << " * * * * * * * * * * * * * * * *" << endl;
-        std::cout << " * * * * * * * * * * * * * * * *" << endl;
+        cout << " * * * * * * * * * * * * * * * *" << endl;
+        cout << " * * 欢迎进入图书馆管理系统！* * " << endl;
+        cout << " * * * * * * * * * * * * * * * *" << endl;
+        cout << " * * 查询书籍请按1       * * * *" << endl;
+        cout << " * * 导入人员信息请按2   * * * *" << endl;
+        cout << " * * 删除人员信息请按3   * * * *" << endl;
+        cout << " * * 查询借阅情况请按4  * * * *" << endl;
+        cout << " * * 添加书籍请按5      * * * *" << endl;
+        cout << " * * 退出系统请按6      * * * *" << endl;
+        cout << " * * * * * * * * * * * * * * * *" << endl;
+        cout << " * * * * * * * * * * * * * * * *" << endl;
 
-        book a1 =
-        {
-            "C++ Primer Plus",
-            "Stephen Prata",
-            "2013"
-        };
-        std::cout << "请输入您的选择：" << endl;
+      
+        cout << "请输入您的选择：" << endl;
         int n;
     
         // 修复1：检测非数字输入，重置std::cin状态
@@ -72,46 +86,106 @@ int main() {
         switch (n)
         {
         case 1: {
-            std::cout << "书籍名称：" << a1.titleid << endl;
-            std::cout << "作者：" << a1.author << endl;
-            std::cout << "出版时间：" << a1.publicationdate << endl;
+            cout << "书籍信息如下：" << endl;
+            for (int i = 0; i < bookCount; i++) 
+            {
+                cout << "书籍名称：" << books[i].titleid << endl;
+                cout << "作者：" << books[i].author << endl;
+                cout << "出版时间：" << books[i].publicationdate << endl;
+                cout << "-----------------------------" << endl;
+            }
+            //做出循环，遍历数组(图书信息)
             break;
         }
         case 2: {
-            std::cout << "请输入名字" << endl;
+            cout << "请输入名字" << endl;
             string name;
             std::cin >> name;
-            std::cout << "请输入ID" << endl;
+            cout << "请输入ID" << endl;
             int id;
             std::cin >> id;
-            std::cout << "请输入权限" << endl;
+            cout << "请输入权限" << endl;
             char permission;
             std::cin >> permission;
             if (std::cin.fail() || std::cin.peek() != '\n') {
                 std::cin.clear(); // Clear the error flag
                 std::cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Discard invalid input
-                std::cout << "输入无效，请输入一个字符：" << std::endl;
+                cout << "输入无效，请输入一个字符：" << std::endl;
                 std::cin >> permission;
             }
-            b1.setteacher(name, id, permission);
+            if (teacherCount >= 10) {
+                cout << "存储已满，无法添加更多教师。" << endl;
+            } else {
+                teachers[teacherCount].setteacher(name, id, permission);
+                teacherCount++;
+                cout << "教师信息添加成功！" << endl;
+            }
             break;
         }
-        case 3: {
+        case 3:{
+            cout << "请输入要删除的教师ID" << endl;
+            int clearID;
+            cin >> clearID;
+            for (int i = 0;i <10; i++)
+            {
+                if(teachers[i].t_id == clearID)
+                {
+                    teachers[i].clearTeacher();
+                    break;
+                }
+            }
 
-            b1.show();
+        }
+
+        case 4: {
+              cout <<"请输入查询的教师ID"<<endl;
+              int searchId;
+              cin >> searchId;
+              for(int i = 0; i <=10; i++) 
+              {
+                  if (teachers[i].t_id == searchId) 
+                  {
+                      teachers[i].show();
+                      break;
+                  }
+              }
+              
+           
             break;
         }
-        case 4: {
-            std::cout << "退出系统" << endl;//1. 补充 `case 4` 分支（退出系统），输入4时打印“退出系统”并结束程序；
+        case 5: {
+            cout << "请输入书籍名称" << endl;
+            string title;
+            std::cin >> title;
+            cout << "请输入作者" << endl;
+            string author;
+            std::cin >> author;
+            cout << "请输入出版时间" << endl;
+            string publicationdate;
+            std::cin >> publicationdate;
+          
+                if (bookCount >= 10) {
+                    cout << "存储已满，无法添加更多书籍。" << endl;
+                } else {
+                    books[bookCount].titleid = title;
+                    books[bookCount].author = author;
+                    books[bookCount].publicationdate = publicationdate;
+                    bookCount++;
+                    cout << "书籍添加成功！" << endl;
+                }
+            break;
+        }
+        case 6: {
+            cout << "退出系统" << endl;//1. 补充 `case 4` 分支（退出系统），输入4时打印“退出系统”并结束程序；
             return 0;
         }
         default: {
-            std::cout << "输入错误，请选择1-4" << endl;//2. 给 `switch` 添加 `default` 分支，输入非1-4的数字时提示“输入错误，请选择1-4”；
+            cout << "输入错误，请选择1-4" << endl;//2. 给 `switch` 添加 `default` 分支，输入非1-4的数字时提示“输入错误，请选择1-4”；
             break;
         }
 
         }
-        std::cout << "按回车继续";
+        cout << "按回车继续";
         std::cin >> n;
         system("cls");
 
@@ -146,7 +220,7 @@ int main() {
 #### 目标
 摆脱“只能存1本书、1个教师”的限制，用数组实现多数据存储，练习数组遍历、增删逻辑。
 #### 具体要求
-1. 把单个`book a1`改为`book books[10]`（最多存10本书），新增`int bookCount = 1`记录已存书籍数（初始化1本示例书）；
+
 2. 新增“添加书籍”功能（菜单加选项5）：用户输入书名、作者、出版时间，存入`books`数组，`bookCount++`；
 3. 优化“查询书籍”功能（选项1）：遍历`books`数组，显示所有已存储的书籍信息（而非只显示1本）；
 4. 把单个`teacher b1`改为`teacher teachers[10]`（最多存10个教师），新增`int teacherCount = 0`记录数量，“导入人员信息”（选项2）时存入数组，`teacherCount++`；
