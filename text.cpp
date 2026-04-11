@@ -3,320 +3,473 @@
 #include <map>
 #include <cstdlib>
 #include <limits>
+#include <vector>
+#include <fstream>
+#include <algorithm>
 using namespace std;
-struct Book //结构体/类名首字母大写
+
+const int TEACHER_MAX_COUNT = 10;
+const int BOOK_MAX_COUNT = 10;
+
+
+template <typename T>
+void getCorrectCin(T& data)
 {
-    string titleid;
+    while (true)
+    {
+        if (!(cin >> data))
+        {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "请重新输入正确的数据" << endl;
+        }
+        else
+        {
+            break;
+        }
+    }
+}
+
+void getCorrectPermission(char& permission)
+{
+    while (true)
+    {
+        if (cin >> permission) 
+        {
+            if (permission == 'T'||permission == 'F')
+            {
+                break;
+           }
+            else
+            {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "请重新输入正确的权限T或者F" << endl;
+            }
+        }
+       
+    }
+}
+
+
+struct Book
+{
+    int titleId;
     string author;
-    string publicationdate;
+    string publicationDate;
+    bool isBorrowed = false;
+
 };
 
-class Teacher //结构体/类名首字母大写
+
+class Teacher
 {
 public:
-    string t_name;
-    int    t_id;
-    char   t_permission;
-    map<string, string> borrowedbooks;
-    void setteacher(string name1, int id1, char permission1)
+    string name;
+    int    id;
+    char   permission;
+    vector<int>borrowedBookId;
+    void setTeacher(string newName, int newId, char newPermission)
     {
-        t_name = name1;
-        t_id = id1;
-        t_permission = permission1;
+        name = newName;
+        id = newId;
+        permission = newPermission;
     }
-
 
     void show()
     {
-        cout << "姓名：" << t_name << endl;
-        cout << "ID：" << t_id << endl;
-        cout << "权限：" << t_permission << endl;
-
+        std::cout << "姓名：" << name << endl;
+        std::cout << "ID：" << id << endl;
+        std::cout << "权限：" << permission << endl;
     }
 
     void clearTeacher()
     {
-        t_name = "";          
-        t_id = 0;             
-        t_permission = 'N';   
-       
-        cout << "当前教师信息已清空！" << endl;
+        name = "";
+        id = 0;
+        permission = 'N';
+
+        std::cout << "当前教师信息已清空！" << endl;
     }
+
 };
 
 
+class Library 
+{
+private:
+    Book books[BOOK_MAX_COUNT];
+    int bookCount;
+    Teacher teachers[TEACHER_MAX_COUNT];
+    int teacherCount;
 
+public:
+    Library(): bookCount(0),teacherCount(0) {}
 
-
-int main() {
-    //1. 把单个`book a1`改为`book books[10]`（最多存10本书），新增`int bookCount = 1`记录已存书籍数（初始化1本示例书）；
-    Book books[10];
-   
-    int bookCount = 0; 
-
-    Teacher teachers[10];
-
-    int teacherCount = 0;
-    while (true) {
-        cout << " * * * * * * * * * * * * * * * *" << endl;
-        cout << " * * 欢迎进入图书馆管理系统！* * " << endl;
-        cout << " * * * * * * * * * * * * * * * *" << endl;
-        cout << " * * 查询书籍请按1       * * * *" << endl;
-        cout << " * * 导入人员信息请按2   * * * *" << endl;
-        cout << " * * 删除人员信息请按3   * * * *" << endl;
-        cout << " * * 查询借阅情况请按4  * * * *" << endl;
-        cout << " * * 添加书籍请按5      * * * *" << endl;
-        cout << " * * 退出系统请按6      * * * *" << endl;
-        cout << " * * * * * * * * * * * * * * * *" << endl;
-        cout << " * * * * * * * * * * * * * * * *" << endl;
-
-      
-        cout << "请输入您的选择：" << endl;
-        int n;
-    
-        // 修复1：检测非数字输入，重置std::cin状态
-        if (!(std::cin >> n)) {
-            std::cin.clear(); // 重置std::cin错误状态
-            // 清空缓冲区所有错误字符（比如w、换行）
-            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            n = 0; // 让switch走default，和原有逻辑一致
-        }
-
-
-        switch (n)
+    void queryBooks() 
+    {
+        std::cout << "书籍信息如下：" << endl;
+        for (int i = 0; i < bookCount; i++)
         {
-        case 1: {
-            cout << "书籍信息如下：" << endl;
-            for (int i = 0; i < bookCount; i++) 
-            {
-                cout << "书籍名称：" << books[i].titleid << endl;
-                cout << "作者：" << books[i].author << endl;
-                cout << "出版时间：" << books[i].publicationdate << endl;
-                cout << "-----------------------------" << endl;
-            }
-            //做出循环，遍历数组(图书信息)
-            break;
+            std::cout << "书籍名称：" << books[i].titleId << endl;
+            std::cout << "作者：" << books[i].author << endl;
+            std::cout << "出版时间：" << books[i].publicationDate << endl;
+            std::cout << "-----------------------------" << endl;
         }
-        case 2: {
-            cout << "请输入名字" << endl;
-            string name;
-            std::cin >> name;
-            cout << "请输入ID" << endl;
-            int id;
-            std::cin >> id;
-            cout << "请输入权限" << endl;
-            char permission;
-            std::cin >> permission;
-            if (std::cin.fail() || std::cin.peek() != '\n') {
-                std::cin.clear(); // Clear the error flag
-                std::cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Discard invalid input
-                cout << "输入无效，请输入一个字符：" << std::endl;
-                std::cin >> permission;
-            }
-            if (teacherCount >= 10) {
-                cout << "存储已满，无法添加更多教师。" << endl;
-            } else {
-                teachers[teacherCount].setteacher(name, id, permission);
-                teacherCount++;
-                cout << "教师信息添加成功！" << endl;
-            }
-            break;
+        if (bookCount == 0) {
+            cout << "" << endl;
+
+            cout << "(暂未添加书籍信息)" << endl;
         }
-        case 3:{
-            cout << "请输入要删除的教师ID" << endl;
-            int clearID;
-            cin >> clearID;
-            for (int i = 0;i <10; i++)
+    }
+
+    void addBooks()
+    {
+        std::cout << "请输入书籍ID" << endl;
+        int title;
+        getCorrectCin(title);
+        std::cout << "请输入作者" << endl;
+        string author;
+        getCorrectCin(author);
+        std::cout << "请输入出版时间" << endl;
+        string publicationDate;
+        getCorrectCin(publicationDate);
+
+        if (bookCount >= 10) 
+        {
+            std::cout << "存储已满，无法添加更多书籍。" << endl;
+        }
+        else 
+        {
+            books[bookCount].titleId = title;
+            books[bookCount].author = author;
+            books[bookCount].publicationDate = publicationDate;
+            bookCount++;
+            std::cout << "书籍添加成功！" << endl;
+        }
+    }
+
+    void addTeachers()
+    {
+        std::cout << "请输入名字" << endl;
+        string name;
+        getCorrectCin(name);
+        std::cout << "请输入ID" << endl;
+        int id;
+        getCorrectCin(id);
+        std::cout << "请输入权限" << endl;
+        char permission;
+        getCorrectPermission(permission);
+        if (teacherCount >= 10) 
+        {
+            std::cout << "存储已满，无法添加更多教师。" << endl;
+        }
+        else 
+        {
+            teachers[teacherCount].setTeacher(name, id, permission);
+            teacherCount++;
+            std::cout << "教师信息添加成功！" << endl;
+        }
+    }
+
+    void deleteTeachers()
+    {
+        std::cout << "请输入要删除的教师ID" << endl;
+        int clearId;
+        getCorrectCin(clearId);
+       
+        bool isFoundTeacher = true;
+        for (int i = 0; i < teacherCount; i++)
+        {
+            if(teachers[i].id == clearId) 
             {
-                if(teachers[i].t_id == clearID)
+                teachers[i].clearTeacher();
+                isFoundTeacher = false;
+                teacherCount --;
+                break;
+            }
+        }
+        if (isFoundTeacher)
+        {
+            cout << "查无此人" << endl;
+        }
+    }
+
+    void showTeacher()
+    {
+        std::cout << "下面是所有老师信息" << endl;
+        for (int i = 0; i < teacherCount; i++)
+        {
+            cout << teachers[i].name << endl;
+            cout << teachers[i].id << endl;
+            cout << teachers[i].permission << endl;
+            cout << "-----------------------------" << endl;
+        }
+        if (teacherCount == 0) 
+        {
+            cout << "" << endl;
+
+            cout << "(暂未添加老师信息)" << endl;
+        }
+        
+    }
+
+    void borrowBooks()
+    {
+        cout << "请输入借阅书籍的老师姓名" << endl;
+        string borrowName;
+        getCorrectCin(borrowName);
+        cout << "请再输入借阅书籍的老师ID" << endl;
+        int borrowId;
+        getCorrectCin(borrowId);
+        cout << "请最后再输入该教师借阅的书籍ID" << endl;
+        int titleId;
+        getCorrectCin(titleId);
+        bool isFoundBook = true;                                
+        for (int i = 0; i < teacherCount; i++)
+        {
+            if (teachers[i].name == borrowName && teachers[i].id == borrowId)
+            {
+                if (books[i].isBorrowed == false && teachers[i].permission == 'T')
                 {
-                    teachers[i].clearTeacher();
+                    teachers[i].borrowedBookId.push_back(titleId);
+                    isFoundBook = false;
+                    books[i].isBorrowed = true;
                     break;
                 }
             }
-
         }
-
-        case 4: {
-              cout <<"请输入查询的教师ID"<<endl;
-              int searchId;
-              cin >> searchId;
-              for(int i = 0; i <=10; i++) 
-              {
-                  if (teachers[i].t_id == searchId) 
-                  {
-                      teachers[i].show();
-                      break;
-                  }
-              }
-              
-           
-            break;
+        if (isFoundBook)
+        {
+            cout << "你输入的老师信息有误或书籍不存在" << endl;
         }
-        case 5: {
-            cout << "请输入书籍名称" << endl;
-            string title;
-            std::cin >> title;
-            cout << "请输入作者" << endl;
-            string author;
-            std::cin >> author;
-            cout << "请输入出版时间" << endl;
-            string publicationdate;
-            std::cin >> publicationdate;
-          
-                if (bookCount >= 10) {
-                    cout << "存储已满，无法添加更多书籍。" << endl;
-                } else {
-                    books[bookCount].titleid = title;
-                    books[bookCount].author = author;
-                    books[bookCount].publicationdate = publicationdate;
-                    bookCount++;
-                    cout << "书籍添加成功！" << endl;
-                }
-            break;
-        }
-        case 6: {
-            cout << "退出系统" << endl;//1. 补充 `case 4` 分支（退出系统），输入4时打印“退出系统”并结束程序；
-            return 0;
-        }
-        default: {
-            cout << "输入错误，请选择1-4" << endl;//2. 给 `switch` 添加 `default` 分支，输入非1-4的数字时提示“输入错误，请选择1-4”；
-            break;
-        }
-
-        }
-        cout << "按回车继续";
-        std::cin >> n;
-        system("cls");
-
     }
 
+    void returnBooks()
+    {
+        cout << "请输入归还书籍的老师姓名" << endl;
+        string borrowName;
+        getCorrectCin(borrowName);
+        cout << "请再输入归还书籍的老师ID" << endl;
+        int returnId;
+        getCorrectCin(returnId);
+        cout << "请最后再输入该教师归还的书籍ID" << endl;
+        int titleId;
+        getCorrectCin(titleId);
+        bool isFoundBook = true;
+        for (int i = 0; i < TEACHER_MAX_COUNT; i++)
+        {
+            if (teachers[i].name == borrowName && teachers[i].id == returnId) 
+            {
+                if (books[i].isBorrowed == true)
+                {
+                    auto new_end = remove(teachers[i].borrowedBookId.begin(), teachers[i].borrowedBookId.end(), titleId);
+                    teachers[i].borrowedBookId.erase(new_end, teachers[i].borrowedBookId.end());
+                    isFoundBook = false;
+                    books[i].isBorrowed = false;
+                }
+            }
+        }
+        if (!(isFoundBook))
+        {
+            cout << "你输入的老师信息有误或书籍不存在" << endl;
+        }
+    }
+
+    void queryTeacher()
+    {
+        cout << "请输入查询老师的姓名" << endl;
+        string queryName;
+        getCorrectCin(queryName);
+        cout << "请再输入查询老师的ID" << endl;
+        int queryId;
+        getCorrectCin(queryId);
+        bool isquery = false;
+        for (int i = 0; i < TEACHER_MAX_COUNT; i++)
+        {
+            if (teachers[i].name == queryName && teachers[i].id == queryId)
+            {
+                cout << teachers[i].name << endl;
+                cout << teachers[i].id << endl;
+                cout << teachers[i].permission << endl;
+                cout << teachers[i].borrowedBookId[i] << endl;//想要输出vector数组中指定的内容未实现
+                isquery = true;
+            }
+        }
+        if (!(isquery))
+        {
+            cout << "输入的老师信息有误或不存在" << endl;
+        }
+    }
+    void saveData();
+
+    void loadingData();
+};
+
+void Library::saveData()
+{
+    ofstream outFile("library_data.txt");
+    if (!outFile.is_open()) {
+        cerr << "文件打开失败，无法写入！" << endl;
+    }
+    outFile << bookCount << endl;
+    for (int i = 0; i < bookCount; i++)
+    {
+        outFile << books[i].titleId << endl;
+        outFile << books[i].author << endl;
+        outFile << books[i].publicationDate << endl;
+        outFile << books[i].isBorrowed << endl;
+    }
+    outFile << teacherCount << endl;
+    for (int i = 0; i < teacherCount; i++)
+    {
+        outFile << teachers[i].name << endl;
+        outFile << teachers[i].id << endl;
+        outFile << teachers[i].permission << endl;
+    }
+    cout << "数据保存成功" << endl;
+    outFile.close();
+}
+
+void Library::loadingData()
+{
+    ifstream inFile("library_data.txt");
+    if (!inFile.is_open()) {
+        cerr << "文件打开失败，无法读取！" << endl;
+    }
+    inFile >> bookCount;
+    for (int i = 0; i < bookCount; i++)
+    {
+        inFile >> books[i].titleId;
+        inFile >> books[i].author;
+        inFile >> books[i].publicationDate;
+        inFile >> books[i].isBorrowed;
+    }
+    inFile >> teacherCount;
+    for (int i = 0; i < teacherCount; i++)
+    {
+        inFile >> teachers[i].name;
+        inFile >> teachers[i].id;
+        inFile >> teachers[i].permission;
+    }
+    inFile.close();
+}
+
+int main()
+{
+    Library manager;
+    void loadingData();
+    while (true) 
+    {
+        std::cout << " ===============================" << endl;
+        std::cout << " === 欢迎进入图书馆管理系统！=== " << endl;
+        std::cout << " ===============================" << endl;
+        std::cout << " * * 查询所有书籍请按1   * * * *" << endl;
+        std::cout << " * * 显示人员信息请按2   * * * *" << endl;
+        std::cout << " * * 添加人员信息请按3   * * * *" << endl;
+        std::cout << " * * 删除人员信息请按4   * * * *" << endl;
+        std::cout << " * * 添加借阅信息请按5   * * * *" << endl;
+        std::cout << " * * 添加归还信息请按6   * * * *" << endl;
+        std::cout << " * * 查询借阅信息请按7   * * * *" << endl;
+        std::cout << " * * 添加书籍请按8       * * * *" << endl;
+        std::cout << " * * 保存数据请按9       * * * *" << endl;
+        std::cout << " * * 退出系统请按10       * * * *" << endl;
+        std::cout << " ===============================" << endl;
+        std::cout << " ===============================" << endl;
+
+        std::cout << "请输入您的选择：" << endl;
+        int menuChoice;
+
+        getCorrectCin(menuChoice);
+
+        if (menuChoice == 1){
+            manager.queryBooks();
+        }
+        else if (menuChoice == 2){ 
+           manager.showTeacher();
+        }
+        else if (menuChoice == 3){
+            manager.addTeachers();
+        }
+        else if (menuChoice == 4){
+            manager.deleteTeachers();
+        }
+        else if (menuChoice == 5){
+            manager.borrowBooks();
+        }
+        else if (menuChoice == 6){
+            manager.returnBooks();
+        }
+        else if (menuChoice == 7) {
+            manager.queryTeacher();
+        }
+        else if (menuChoice == 8){
+            manager.addBooks();
+        }
+        else if (menuChoice == 9) {
+            manager.saveData();
+        }
+        else if (menuChoice == 10){
+            std::cout << "退出系统" << endl;
+            return 0;
+        }
+        else {
+            std::cout << "输入错误，请选择1-9" << endl;
+        }
+
+        std::cout << "按回车继续" << endl;
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        std::cin.get();
+        system("cls");
+    }
     return 0;
 }
-/*
----
+/*你现在有了一个基础的图书馆管理系统雏形，包含书籍和教师信息的增删查功能，但功能还比较基础且存在一些待完善的细节。接下来我为你设计了**分阶段、由浅入深**的练习任务，帮助你逐步完善这个系统，同时巩固C++核心知识点。
 
-## 第一阶段：修复现有代码问题（基础必做）
-### 任务1：修正语法/逻辑错误，让代码“真能用”
-#### 目标
-修复现有代码中能运行但逻辑残缺、语法不规范的问题，保证系统能正常响应菜单选择。
-#### 具体要求
 
-2. 给 `switch` 添加 `default` 分支，输入非1-4的数字时提示“输入错误，请选择1-4”；
-3. 优化“导入人员信息”逻辑：现有代码是硬编码“张三”，改为**让用户手动输入**教师姓名、ID、权限、借阅书籍、借阅时间（用`std::cin`接收输入，传给`setteacher`）；
-4. 修复交互体验：每个功能执行完后，暂停程序（比如`std::cin.get()`），让用户看完结果再退出，而非直接结束。
+## 一、基础修复与优化任务（必做）
 
-#### 验收标准
-- 输入1：正常显示书籍信息；
-- 输入2：提示用户输入教师信息，输入完成后成功保存；
-- 输入3：显示用户刚输入的教师借阅信息；
-- 输入4：打印“退出系统”并结束程序；
-- 输入5：提示“输入错误，请选择1-4”。
+### 任务2：完善基础功能的用户体验
+1. 为所有功能添加“空数据”提示：比如查询书籍时如果没有任何书籍，提示“暂无书籍信息”；删除教师时如果没找到对应ID，提示“未找到该ID的教师”。
+2. 优化输入清理逻辑：在每次输入（如书籍名称、教师ID）后，确保输入缓冲区无残留垃圾数据，避免后续输入出错。
+3. 为教师权限添加合法性校验：规定权限只能是`T`（有借阅权限）或`F`（无借阅权限），输入其他字符时提示错误并重新输入。
 
----
+## 二、核心功能扩展任务（进阶）
+### 任务3：实现书籍借阅/归还功能
+基于现有代码的`Teacher`类中`borrowedBooks`（键：书籍ID，值：借阅日期），新增以下功能：
+1. **借阅书籍**：
+   - 前置条件：教师存在、书籍存在、教师有借阅权限（`permission='T'`）、书籍未被借出、教师借阅数量不超过限制（比如最多借3本）。
+   - 实现逻辑：菜单新增选项6（借阅书籍），输入教师ID和书籍ID，校验通过后将书籍ID和当前日期存入教师的`borrowedBooks`，并标记书籍为“已借出”（需为`Book`结构体新增`bool isBorrowed`字段）。
+2. **归还书籍**：
+   - 菜单新增选项7（归还书籍），输入教师ID和书籍ID，校验通过后从教师的`borrowedBooks`中删除该书籍，并将书籍的`isBorrowed`改为`false`。
+3. **查询教师借阅记录**：
+   - 菜单新增选项8（查询教师借阅记录），输入教师ID，展示该教师已借阅的所有书籍信息（书籍名称、作者、借阅日期）。
 
-## 第二阶段：扩展基础功能（核心练习）
-### 任务2：支持多本书/多个教师的存储（数组应用）
-#### 目标
-摆脱“只能存1本书、1个教师”的限制，用数组实现多数据存储，练习数组遍历、增删逻辑。
-#### 具体要求
+### 任务4：实现书籍/教师的查询优化
+1. **按条件查询书籍**：新增选项9（按条件查书籍），支持按“书籍名称模糊查询”“作者查询”“出版日期查询”。
+2. **查询所有教师信息**：新增选项10（查询所有教师），展示所有教师的基本信息，以及每个教师当前借阅的书籍数量。
 
-2. 新增“添加书籍”功能（菜单加选项5）：用户输入书名、作者、出版时间，存入`books`数组，`bookCount++`；
-3. 优化“查询书籍”功能（选项1）：遍历`books`数组，显示所有已存储的书籍信息（而非只显示1本）；
-4. 把单个`teacher b1`改为`teacher teachers[10]`（最多存10个教师），新增`int teacherCount = 0`记录数量，“导入人员信息”（选项2）时存入数组，`teacherCount++`；
-5. 优化“查询借阅情况”（选项3）：遍历`teachers`数组，显示所有教师的借阅信息。
+### 任务5：实现数据持久化（选做）
+将书籍和教师信息保存到文件中，避免程序退出后数据丢失：
+1. **保存数据**：菜单新增选项11（保存数据），将`Library`中的`books`和`teachers`数组写入`library_data.txt`文件。
+2. **加载数据**：程序启动时自动读取`library_data.txt`中的数据，恢复到`books`和`teachers`数组中（如果文件不存在则跳过）。
 
-#### 验收标准
-- 选5添加多本书后，选1能看到所有添加的书籍；
-- 选2添加多个教师后，选3能看到所有教师的借阅信息；
-- 数组存满10个时，添加新数据提示“存储已满”。
+## 三、代码架构优化任务（高阶）
+### 任务6：重构代码结构
+1. 将`Book`结构体和`Teacher`类、`Library`类分别拆分到独立的头文件（`.h`）和源文件（`.cpp`）中（如`Book.h`、`Teacher.h`、`Library.h`、`Library.cpp`），避免所有代码都写在一个文件中。
+2. 封装私有成员：`Teacher`类中的`name`、`id`、`permission`当前是`public`，改为`private`，并提供对应的`getter/setter`方法（如`getName()`、`setName()`）。
+3. 替换数组为容器：将`Library`中存储书籍和教师的数组（`Book books[BOOK_MAX_COUNT]`、`Teacher teachers[TEACHER_MAX_COUNT]`）替换为`std::vector`，取消数量限制（`TEACHER_MAX_COUNT`、`BOOK_MAX_COUNT`），让系统更灵活。
 
-### 任务3：新增“删除教师借阅信息”功能（数组删除逻辑）
-#### 目标
-练习数组元素的删除逻辑（前移覆盖），理解“索引操作”和“边界判断”。
-#### 具体要求
-1. 菜单新增选项6：“删除教师借阅信息”；
-2. 用户输入要删除的教师ID，遍历`teachers`数组找到对应教师；
-3. 找到则删除（数组元素前移覆盖），`teacherCount--`；未找到则提示“无该教师ID”；
-4. 注意边界：无教师信息时，删除功能提示“暂无借阅信息”。
-
-#### 验收标准
-- 添加2个教师后，删除其中1个，再查询能看到只剩1个；
-- 删除不存在的ID，提示“无该教师ID”；
-- 无教师信息时选删除，提示“暂无借阅信息”。
+### 任务7：添加异常处理
+为关键操作（如文件读写、输入校验、借阅/归还逻辑）添加异常处理：
+1. 自定义异常类（如`BookNotExistException`、`TeacherNoPermissionException`）。
+2. 在可能出错的地方抛出异常，并在`main`函数中捕获异常，给出友好的错误提示。
 
 ---
 
-## 第三阶段：优化代码结构（面向对象基础）
-### 任务4：规范命名+封装功能（代码可读性/可维护性）
-#### 目标
-摆脱“拼音命名”“裸逻辑”，养成良好的编码习惯，练习函数封装。
-#### 具体要求
-1. 命名规范：
-   - 结构体/类名首字母大写：`struct book`→`struct Book`，`class teacher`→`class Teacher`；
-   - 成员变量改用英文：`shuming`→`title`，`zuozhe`→`author`，`chubanshijian`→`publishDate`，`t_name`→`name`等；
-2. 功能封装：
-   - 把“查询书籍”“添加书籍”“添加教师”“删除教师”等逻辑封装成独立函数（比如`void queryBooks(Book books[], int count)`、`void addTeacher(Teacher teachers[], int &count)`）；
-   - 主函数只保留菜单逻辑，调用封装后的函数，让主函数更简洁。
+### 总结
+1. **基础阶段**：先修复代码BUG，优化输入输出和用户体验，确保系统能稳定运行。
+2. **进阶阶段**：核心是实现书籍借阅/归还的业务逻辑，完善查询功能，理解“关联数据”（教师-书籍）的处理方式。
+3. **高阶阶段**：重点是代码架构优化（模块化、封装、容器替换）和健壮性提升（异常处理、数据持久化），贴近实际项目开发规范。
 
-#### 验收标准
-- 变量/类名无拼音，符合C++通用规范；
-- 主函数代码行数减少，核心逻辑在独立函数中；
-- 函数参数清晰（比如传数组+数量，删除功能传引用修改数量）。
-
-### 任务5：新增学生类（继承练习）
-#### 目标
-练习类的继承，理解“父类/子类”“公共属性/独有属性”的设计思路。
-#### 具体要求
-1. 定义父类`LibraryMember`（图书馆成员），包含公共属性：`name`、`id`、`borrowedBook`、`borrowTime`，以及公共方法`showInfo()`；
-2. 让`Teacher`类继承`LibraryMember`，新增独有属性`permission`（权限），重写`showInfo()`显示权限；
-3. 新增`Student`子类，继承`LibraryMember`，新增独有属性`grade`（年级），重写`showInfo()`显示年级；
-4. 菜单新增选项7：“添加学生借阅信息”，选项8：“查询所有成员（教师+学生）”。
-
-#### 验收标准
-- 学生类能正常添加，显示信息时包含年级；
-- 教师类显示信息时包含权限；
-- 查询所有成员时，能同时显示教师和学生的信息。
-
----
-
-## 第四阶段：进阶特性（可选，提升能力）
-### 任务6：改用map容器管理数据（STL练习）
-#### 目标
-摆脱数组的“固定大小”限制，练习STL容器的使用，提升数据查询效率。
-#### 具体要求
-1. 把存储书籍的数组`Book books[10]`改为`map<string, Book>`（键：书籍ISBN/书名，值：Book对象）；
-2. 把存储教师/学生的数组改为`map<string, Teacher>`和`map<string, Student>`（键：教师/学生ID）；
-3. 优化“查询/删除”功能：通过ID/书名直接查找，无需遍历数组；
-4. 新增“按书名查询书籍”功能：输入书名，快速找到对应书籍信息。
-
-#### 验收标准
-- 添加书籍/成员后，通过ID/书名能快速查询，效率比数组高；
-- map自动去重（相同ID/书名无法重复添加）。
-
-### 任务7：新增“书籍借阅状态”+“逾期判断”（逻辑练习）
-#### 目标
-练习日期处理、条件判断，提升业务逻辑设计能力。
-#### 具体要求
-1. 给`Book`结构体新增属性`status`（借阅状态：0=可借，1=已借出）；
-2. 给`LibraryMember`新增属性`returnTime`（应归还时间，格式：YYYY-MM-DD）；
-3. 新增“借阅书籍”功能：用户选择书籍，判断是否可借，可借则修改状态为已借出，绑定到借阅人；
-4. 新增“逾期查询”功能：对比当前日期（简化为手动输入）和应归还时间，提示“XX用户借阅的XX书已逾期”。
-
-#### 验收标准
-- 已借出的书籍无法再次借阅；
-- 输入当前日期后，能正确判断并提示逾期信息。
-
----
-
-## 练习建议
-1. 按阶段完成：先做第一、二阶段（基础），再做第三阶段（面向对象核心），第四阶段根据掌握情况选做；
-2. 每完成一个任务，先测试所有功能是否正常，再进行下一个；
-3. 遇到问题先自己排查（比如数组越界、继承语法错误），卡壳时可以对照之前给你的优化代码参考。
-
-## 验收小技巧
-每完成一个任务，用“场景测试”验证：
-- 比如完成任务2后，测试“添加3本书→查询→看到3本”“添加2个教师→删除1个→查询只剩1个”；
-- 完成任务5后，测试“添加1个教师+1个学生→查询所有成员→能看到教师权限和学生年级”。
-
-通过这些任务，你不仅能完善图书馆系统，还能掌握C++的核心知识点：数组操作、类与继承、函数封装、STL容器、业务逻辑设计，是非常贴合新手的实战练习～*/
+你可以按照这个梯度逐步完成，每完成一个任务都可以运行测试，确保功能正常后再进行下一个。如果在某个任务中遇到具体问题（比如借阅逻辑的实现、文件读写的语法），可以随时问我。*/
