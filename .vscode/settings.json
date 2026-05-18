@@ -1,4 +1,12 @@
 {
+  "github.copilot.enable": {
+    "*": false,
+    "markdown": false,
+    "plaintext": false
+  },
+  "github.copilot.inlineSuggest.enable": false,
+  "vsintellicode.modify.editor.suggestSelection": "disabled",
+  "editor.inlineSuggest.enabled": false,
   "C_Cpp_Runner.cCompilerPath": "gcc",
   "C_Cpp_Runner.cppCompilerPath": "g++",
   "C_Cpp_Runner.debuggerPath": "gdb",

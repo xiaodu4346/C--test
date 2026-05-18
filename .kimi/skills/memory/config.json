@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "auto_remember": true,
+  "max_memories": 1000,
+  "backup_count": 5,
+  "consolidate_days": 90,
+  "categories": [
+    "preference",
+    "project",
+    "decision",
+    "entity",
+    "fact",
+    "session"
+  ],
+  "category_descriptions": {
+    "preference": "用户偏好设置，如编程风格、主题、习惯等",
+    "project": "项目相关信息，如技术栈、架构、配置等",
+    "decision": "重要决策记录，如技术选型、方案选择等",
+    "entity": "重要实体，如人名、项目名、工具名等",
+    "fact": "事实性知识，如代码片段、配置参数等",
+    "session": "会话摘要，记录讨论内容和结论"
+  }
+}

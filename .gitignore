@@ -1,0 +1,24 @@
+# Build outputs
+bin/
+build/
+out/
+output/
+*.exe
+*.o
+*.obj
+*.dll
+*.pdb
+
+# Editor and local machine state
+.vs/
+.vscode/ipch/
+
+# Python cache and local memory data
+__pycache__/
+*.py[cod]
+.kimi/memory/
+.kimi/skills/memory/__pycache__/
+
+# Temporary files
+*.tmp
+*.log

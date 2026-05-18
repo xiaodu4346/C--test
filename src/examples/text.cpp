@@ -358,7 +358,7 @@ void Library::loadingData()
 int main()
 {
     Library manager;
-    void loadingData();
+     manager.loadingData();
     while (true) 
     {
         std::cout << " ===============================" << endl;
