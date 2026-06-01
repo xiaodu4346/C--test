@@ -9,13 +9,14 @@
 ├── docs/
 │   ├── cpp_internship_roadmap.md   # C++ 实习准备路线图
 │   ├── cpp_learning_notes.md       # 阶段学习笔记
-│   └── level-tests/                # 分阶段测试题
+│   ├── Interview-question.txt      # 面试题汇总
+│   └── level-tests/                # 分阶段测试题（01~09）
 ├── src/
-│   ├── answers/                    # 分阶段测试答案
-│   └── examples/                   # 零散语法实验和小程序
+│   ├── answers/                    # 分阶段测试答案（test_answer_01~09）
+│   └── examples/                   # 语法实验与练习小程序（按内容命名）
 ├── scripts/                        # 会话/记忆相关辅助脚本
 ├── data/                           # 程序运行用的数据文件
-├── bin/                            # 本地编译产物，不纳入 Git
+├── bin/                            # 本地编译产物（VS Code 默认输出，不纳入 Git）
 ├── .kimi/                          # 记忆系统代码与本地记忆数据
 └── .vscode/                        # VS Code 编译和调试配置
 ```

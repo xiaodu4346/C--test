@@ -1,5 +1,5 @@
 #include <iostream>
-#include "struct.h"
+#include "circle_oop.h"
 using namespace std;
 
 void Circle :: setCircle()
